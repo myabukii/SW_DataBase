@@ -1,0 +1,21 @@
+db.getCollection("FeatureFlags").find({ "AccountId" : NumberInt(41782)})
+
+SELECT
+    id AS "Id",
+    cart_id AS "CartId",
+    user_id AS "UserId",
+    is_booking AS "IsBooking",
+    price AS "Price",
+    price_origin AS "PriceOrigin",
+    service_type AS "ServiceType",
+    provider_name AS "ProviderName",
+    data AS "Data",
+    book_data AS "BookData",
+    request_item_id AS "RequestItemId",
+    trip_id AS "TripId",
+    reason AS "Reason",
+    book_deadline AS "BookDeadline",
+    is_reserved AS "IsReserved",
+    travel_policy AS "TravelPolicy",
+    add_date AS "AddDate"
+FROM cart_items where cart_id = 5639013;
