@@ -2,6 +2,19 @@ git config --global http.sslVerify false
 
 db.getCollection("FeatureFlags").find({ "AccountId" : NumberInt(41782)})
 
+db.getCollection("FeatureFlags").updateMany(
+  {
+    AccountId: { $in: [10217] }, // замените на ваши ID
+    UserName: ""
+  },
+  {
+    $set: { "Flags.VacationBanner": false }
+  },
+  {
+    upsert: true // создаст документ если не найден
+  }
+);
+
 select *
 from top_level_metrics where event_date > '2025-08-28 12:08:08.198' and step='Starting' and cart_type='MobileV2'
 
