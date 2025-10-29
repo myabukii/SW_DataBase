@@ -1,6 +1,7 @@
 git config --global http.sslVerify false
 
-db.getCollection("FeatureFlags").find({ "AccountId" : NumberInt(41782)})
+db.getCollection("FeatureFlags").find({"AccountId" : NumberInt(38844)})
+//"BookingParams": ["UseBookingAggregation"] 42668 41595
 
 db.getCollection("FeatureFlags").updateMany(
   {
