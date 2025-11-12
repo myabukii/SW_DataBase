@@ -5,6 +5,22 @@ db.getCollection("FeatureFlags").find({"AccountId" : NumberInt(38844)})
 
 db.getCollection("FeatureFlags").updateMany(
   {
+    AccountId: { $in: [10217] },
+    UserName: "",
+    $or: [
+      { "Flags.BookingParams": { $exists: false } },
+      { "Flags.BookingParams": { $not: { $elemMatch: { $eq: "NewComplete" } } } }
+    ]
+  },
+  {
+    $addToSet: {
+      "Flags.BookingParams": "NewComplete"
+    }
+  }
+);
+
+db.getCollection("FeatureFlags").updateMany(
+  {
     AccountId: { $in: [10217] }, // замените на ваши ID
     UserName: ""
   },
@@ -38,3 +54,125 @@ SELECT
     travel_policy AS "TravelPolicy",
     add_date AS "AddDate"
 FROM cart_items where cart_id = 5639013;
+
+
+const setObj = {};
+db.getCollection("FeatureFlags").updateOne(
+  { _id: ObjectId("68f5d6ca97695a011b5d14ae") },   // получатель
+  [
+    {
+      $set: {
+        // берём значения из другого документа, найденного по фильтру
+        $let: {
+          vars: {
+            src: {
+              $arrayElemAt: [
+                {
+                  $filter: {
+                    input: "$ROOT",               // текущая коллекция
+                    as: "doc",
+                    cond: { $eq: ["$doc._id", ObjectId("68906abbc09e4f4dfa183f03")] }
+                  }
+                },
+                0
+              ]
+            }
+          },
+          in: {
+            AccountId: "$src.AccountId",
+            AccountSettings: "$src.AccountSettings",
+            BoFlags: "$src.BoFlags",
+            Flags: "$src.Flags",
+            ReportAvailable: "$src.ReportAvailable",
+            UpdatedAt: "$src.UpdatedAt",
+            UserName: "$src.UserName"
+          }
+        }
+      }
+    }
+  ]
+);
+
+select top 1 *
+from DbCartItems;
+
+-- Найти ВСЕ ограничения
+SELECT fk.name                                              AS ForeignKeyName,
+       OBJECT_NAME(fk.parent_object_id)                     AS TableName,
+       COL_NAME(fkc.parent_object_id, fkc.parent_column_id) AS ColumnName
+FROM sys.foreign_keys AS fk
+         INNER JOIN
+     sys.foreign_key_columns AS fkc ON fk.object_id = fkc.constraint_object_id
+WHERE OBJECT_NAME(fk.referenced_object_id) = 'DbCarts';
+-- Search action in keys
+SELECT fk.name                           AS ForeignKeyName,
+       fk.delete_referential_action_desc AS DeleteAction
+FROM sys.foreign_keys AS fk
+WHERE fk.name IN (
+'FK_dbo.DbStepApproverCustoms_dbo.DbCarts_CartId',
+'FK_dbo.DbApproves_dbo.DbCarts_CartId',
+'FK_dbo.DbShoppingCartItems_dbo.DbShoppingCarts_CartId',
+'FK_dbo.DbCartUserAnalytics_dbo.DbCarts_CartId'
+    );
+
+
+BEGIN TRANSACTION
+
+DECLARE @StartTime DATETIME2
+DECLARE @EndTime   DATETIME2
+
+-- UP операция
+PRINT '=== UP OPERATION ==='
+
+-- DbCartUserAnalytics
+SET @StartTime = GETDATE()
+ALTER TABLE DbCartUserAnalytics
+    DROP CONSTRAINT [FK_dbo.DbCartUserAnalytics_dbo.DbCarts_CartId]
+SET @EndTime = GETDATE()
+PRINT 'DbCartUserAnalytics DROP: ' + CAST(DATEDIFF(MS, @StartTime, @EndTime) AS NVARCHAR) + ' ms'
+
+SET @StartTime = GETDATE()
+ALTER TABLE DbCartUserAnalytics
+    ADD CONSTRAINT [FK_dbo.DbCartUserAnalytics_dbo.DbCarts_CartId]
+        FOREIGN KEY (CartId) REFERENCES DbCarts (Id) ON DELETE NO ACTION
+SET @EndTime = GETDATE()
+PRINT 'DbCartUserAnalytics ADD NO ACTION: ' + CAST(DATEDIFF(MS, @StartTime, @EndTime) AS NVARCHAR) + ' ms'
+
+-- DbCartItems
+SET @StartTime = GETDATE()
+ALTER TABLE DbCartItems
+    DROP CONSTRAINT [FK_dbo.DbShoppingCartItems_dbo.DbShoppingCarts_CartId]
+SET @EndTime = GETDATE()
+PRINT 'DbCartItems DROP: ' + CAST(DATEDIFF(MS, @StartTime, @EndTime) AS NVARCHAR) + ' ms'
+
+SET @StartTime = GETDATE()
+ALTER TABLE DbCartItems
+    ADD CONSTRAINT [FK_dbo.DbShoppingCartItems_dbo.DbShoppingCarts_CartId]
+        FOREIGN KEY (CartId) REFERENCES DbCarts (Id) ON DELETE NO ACTION
+SET @EndTime = GETDATE()
+PRINT 'DbCartItems ADD NO ACTION: ' + CAST(DATEDIFF(MS, @StartTime, @EndTime) AS NVARCHAR) + ' ms'
+
+PRINT '=== UP OPERATION COMPLETED ==='
+
+ROLLBACK TRANSACTION
+
+
+BEGIN TRANSACTION
+
+-- DbCartUserAnalytics
+ALTER TABLE DbCartUserAnalytics
+    DROP CONSTRAINT [FK_dbo.DbCartUserAnalytics_dbo.DbCarts_CartId]
+
+ALTER TABLE DbCartUserAnalytics
+    ADD CONSTRAINT [FK_dbo.DbCartUserAnalytics_dbo.DbCarts_CartId]
+        FOREIGN KEY (CartId) REFERENCES DbCarts (Id) ON DELETE CASCADE
+
+-- DbCartItems
+ALTER TABLE DbCartItems
+    DROP CONSTRAINT [FK_dbo.DbShoppingCartItems_dbo.DbShoppingCarts_CartId]
+
+ALTER TABLE DbCartItems
+    ADD CONSTRAINT [FK_dbo.DbShoppingCartItems_dbo.DbShoppingCarts_CartId]
+        FOREIGN KEY (CartId) REFERENCES DbCarts (Id) ON DELETE CASCADE
+
+ROLLBACK TRANSACTION
