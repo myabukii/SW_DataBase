@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project version="4">
   <component name="DataSourcePerFileMappings">
+    <file url="file://$APPLICATION_CONFIG_DIR$/consoles/db/5557beeb-42f7-45fa-9210-c08fc3ab78b9/console.js" value="5557beeb-42f7-45fa-9210-c08fc3ab78b9" />
     <file url="file://$APPLICATION_CONFIG_DIR$/consoles/db/adeb6916-063c-4674-b406-ab4a90813bf7/console.js" value="adeb6916-063c-4674-b406-ab4a90813bf7" />
     <file url="file://$APPLICATION_CONFIG_DIR$/consoles/db/c65294ac-0f13-4e6c-948b-0f4e3b056d61/console.js" value="c65294ac-0f13-4e6c-948b-0f4e3b056d61" />
     <file url="file://$APPLICATION_CONFIG_DIR$/consoles/db/c80054a8-4952-4d14-bdba-3bae4427270f/console.sql" value="c80054a8-4952-4d14-bdba-3bae4427270f" />
