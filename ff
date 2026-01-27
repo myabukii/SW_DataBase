@@ -176,3 +176,77 @@ ALTER TABLE DbCartItems
         FOREIGN KEY (CartId) REFERENCES DbCarts (Id) ON DELETE CASCADE
 
 ROLLBACK TRANSACTION
+
+db.getSiblingDB("Booking").getCollection("aggregation_Common").getIndexes()
+
+db.aggregation_Primitives.createIndex(
+  {
+    bookingId: 1,
+    "payload._t": 1,
+    "payload.prefix": 1
+  }
+)
+db.aggregation_Primitives.createIndex(
+  { expiresAt: 1 },
+  { expireAfterSeconds: 0 }
+)
+
+
+// Создание составного индекса для поиска
+db.getSiblingDB("Booking").getCollection("aggregation_Common").createIndex(
+    {
+        "bookingId": 1,
+        "payload._t": 1
+    },
+    {
+        name: "bookingId_t_idx",
+        background: true
+    }
+);
+
+// Создание TTL индекса
+db.getSiblingDB("Booking").getCollection("aggregation_Common").createIndex(
+    {
+        "expiresAt": 1
+    },
+    {
+        name: "expiresAt_ttl_idx",
+        expireAfterSeconds: 0,
+        background: true
+    }
+);
+
+db.getCollection("FeatureFlags").find({"AccountId" : { $in: [12669, 20597, 37288, 11054, 40363] }})
+db.getCollection("FeatureFlags").find({"AccountId" : { $in: [15310, 18479, 12385, 14833, 24429, 37181, 39551, 3494, 35615, 20597] }})
+
+db.getCollection("FeatureFlags").updateMany(
+  {
+    AccountId: { $in: [15310, 18479, 12385, 14833, 24429, 37181, 39551, 3494, 35615, 20597] },
+    UserName: "",
+    $or: [
+      { "Flags.ValidationInCartService": { $exists: false } },
+      { "Flags.ValidationInCartService": { $ne: true } }
+    ]
+  },
+  {
+    $set: {
+      "Flags.ValidationInCartService": true
+    }
+  }
+);
+
+db.getCollection("FeatureFlags").updateMany(
+  {
+    AccountId: { $in: [12669, 20597, 37288] },
+    UserName: "",
+    $or: [
+      { "Flags.BookingParams": { $exists: false } },
+      { "Flags.BookingParams": { $not: { $elemMatch: { $eq: "UseBookingAggregation" } } } }
+    ]
+  },
+  {
+    $addToSet: {
+      "Flags.BookingParams": "UseBookingAggregation"
+    }
+  }
+);
