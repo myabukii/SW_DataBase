@@ -250,3 +250,5 @@ db.getCollection("FeatureFlags").updateMany(
     }
   }
 );
+db.getCollection("FeatureFlags").find({"AccountId" : { $in: [12669, 20597, 37288, 11054, 40363] }})
+db.getCollection("FeatureFlags").find({"AccountId" : { $in: [36081, 36201, 38182, 39597, 33506, 22988, 22583, 33757, 37159, 29919, 38479, 20837, 2986, 33945, 38155] }})
