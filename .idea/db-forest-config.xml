@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="db-forest-configuration">
+    <data version="2">.
+	----------------------------------------
+	1:0:9d99ff3c-5112-4ccf-a976-169a637c9122
+	2:0:32a6e615-0165-45a8-a377-70305a8dcf87
+	3:0:d5d06295-af12-4ae6-995d-be75f9ae6dbe
+	4:0:adeb6916-063c-4674-b406-ab4a90813bf7
+	5:0:c80054a8-4952-4d14-bdba-3bae4427270f
+	6:0:5557beeb-42f7-45fa-9210-c08fc3ab78b9
+	7:0:c65294ac-0f13-4e6c-948b-0f4e3b056d61
+	8:0:c95e03c0-67cd-4d83-97af-e1b3cace6b2e
+	9:0:3933fb5a-fee4-44b8-87ac-ffcbf07c0e45
+	10:0:ec7a875a-f430-47cb-8fd2-60797bfa73d8
+	11:0:c9e74141-3404-41dc-ba9a-d8354c283105
+	12:0:f6518241-44f4-4bfc-b708-5d4425d3e932
+	13:0:1569ce53-dae7-46a9-9373-dbe8451a3e0e
+	14:0:66564c1a-b087-4165-aee2-80663b8cf5fb
+	15:0:7d6afcb7-c4ed-45a5-bf02-2485772dbacb
+	16:0:c683b90e-db0f-4857-bcac-94476d480403
+		.</data>
+  </component>
+  <component name="db-tree-configuration">
+    <option name="data" value="----------------------------------------&#10;1:0:9d99ff3c-5112-4ccf-a976-169a637c9122&#10;2:0:32a6e615-0165-45a8-a377-70305a8dcf87&#10;3:0:d5d06295-af12-4ae6-995d-be75f9ae6dbe&#10;4:0:adeb6916-063c-4674-b406-ab4a90813bf7&#10;5:0:c80054a8-4952-4d14-bdba-3bae4427270f&#10;6:0:5557beeb-42f7-45fa-9210-c08fc3ab78b9&#10;7:0:c65294ac-0f13-4e6c-948b-0f4e3b056d61&#10;8:0:c95e03c0-67cd-4d83-97af-e1b3cace6b2e&#10;9:0:3933fb5a-fee4-44b8-87ac-ffcbf07c0e45&#10;10:0:ec7a875a-f430-47cb-8fd2-60797bfa73d8&#10;11:0:c9e74141-3404-41dc-ba9a-d8354c283105&#10;12:0:66564c1a-b087-4165-aee2-80663b8cf5fb&#10;13:0:1569ce53-dae7-46a9-9373-dbe8451a3e0e&#10;14:0:f6518241-44f4-4bfc-b708-5d4425d3e932&#10;15:0:7d6afcb7-c4ed-45a5-bf02-2485772dbacb&#10;16:0:c683b90e-db0f-4857-bcac-94476d480403&#10;17:0:7c9c1bac-6120-415d-9056-e346c5965101&#10;18:0:135a9641-dab0-4c52-8456-6be901d98ff6&#10;" />
+  </component>
+</project>

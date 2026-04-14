@@ -36,11 +36,11 @@
       <jdbc-url>jdbc:clickhouse://192.168.0.88:8123</jdbc-url>
       <working-dir>$ProjectFileDir$</working-dir>
     </data-source>
-    <data-source source="LOCAL" name="Booking@10.193.1.180" uuid="5557beeb-42f7-45fa-9210-c08fc3ab78b9">
+    <data-source source="LOCAL" name="Booking@10.193.1.212" uuid="5557beeb-42f7-45fa-9210-c08fc3ab78b9">
       <driver-ref>mongo.4</driver-ref>
       <synchronize>true</synchronize>
       <jdbc-driver>com.dbschema.MongoJdbcDriver</jdbc-driver>
-      <jdbc-url>mongodb://10.193.1.180:27017/Booking</jdbc-url>
+      <jdbc-url>mongodb://10.193.1.212:27017/Booking</jdbc-url>
       <working-dir>$ProjectFileDir$</working-dir>
     </data-source>
     <data-source source="LOCAL" name="@192.168.0.11" uuid="c65294ac-0f13-4e6c-948b-0f4e3b056d61">
@@ -76,6 +76,64 @@
       <synchronize>true</synchronize>
       <jdbc-driver>com.microsoft.sqlserver.jdbc.SQLServerDriver</jdbc-driver>
       <jdbc-url>jdbc:sqlserver://192.168.100.71</jdbc-url>
+      <working-dir>$ProjectFileDir$</working-dir>
+    </data-source>
+    <data-source source="LOCAL" name="flags" uuid="66564c1a-b087-4165-aee2-80663b8cf5fb">
+      <driver-ref>mongo.4</driver-ref>
+      <synchronize>true</synchronize>
+      <jdbc-driver>com.dbschema.MongoJdbcDriver</jdbc-driver>
+      <jdbc-url>mongodb://10.193.0.164:27017</jdbc-url>
+      <working-dir>$ProjectFileDir$</working-dir>
+    </data-source>
+    <data-source source="LOCAL" name="nginx" uuid="1569ce53-dae7-46a9-9373-dbe8451a3e0e">
+      <driver-ref>clickhouse</driver-ref>
+      <synchronize>true</synchronize>
+      <jdbc-driver>com.clickhouse.jdbc.ClickHouseDriver</jdbc-driver>
+      <jdbc-url>jdbc:clickhouse://192.168.0.19:8125</jdbc-url>
+      <working-dir>$ProjectFileDir$</working-dir>
+    </data-source>
+    <data-source source="LOCAL" name="metrics" uuid="f6518241-44f4-4bfc-b708-5d4425d3e932">
+      <driver-ref>clickhouse</driver-ref>
+      <synchronize>true</synchronize>
+      <jdbc-driver>com.clickhouse.jdbc.ClickHouseDriver</jdbc-driver>
+      <jdbc-url>jdbc:clickhouse://10.193.1.164:8123</jdbc-url>
+      <working-dir>$ProjectFileDir$</working-dir>
+    </data-source>
+    <data-source source="LOCAL" name="@192.168.0.2" uuid="7d6afcb7-c4ed-45a5-bf02-2485772dbacb">
+      <driver-ref>sqlserver.ms</driver-ref>
+      <synchronize>true</synchronize>
+      <jdbc-driver>com.microsoft.sqlserver.jdbc.SQLServerDriver</jdbc-driver>
+      <jdbc-url>jdbc:sqlserver://192.168.0.2</jdbc-url>
+      <working-dir>$ProjectFileDir$</working-dir>
+    </data-source>
+    <data-source source="LOCAL" name="redis_yc" uuid="c683b90e-db0f-4857-bcac-94476d480403">
+      <driver-ref>redis</driver-ref>
+      <synchronize>true</synchronize>
+      <jdbc-driver>jdbc.RedisDriver</jdbc-driver>
+      <jdbc-url>jdbc:redis://192.168.200.26:6379/0</jdbc-url>
+      <jdbc-additional-properties>
+        <property name="database.redis.default.key.filter" value="*:booking*" />
+      </jdbc-additional-properties>
+      <working-dir>$ProjectFileDir$</working-dir>
+    </data-source>
+    <data-source source="LOCAL" name="redis" uuid="7c9c1bac-6120-415d-9056-e346c5965101">
+      <driver-ref>redis</driver-ref>
+      <synchronize>true</synchronize>
+      <jdbc-driver>jdbc.RedisDriver</jdbc-driver>
+      <jdbc-url>jdbc:redis://192.168.0.26:6379/0</jdbc-url>
+      <jdbc-additional-properties>
+        <property name="database.redis.default.key.filter" value="*booking*" />
+      </jdbc-additional-properties>
+      <working-dir>$ProjectFileDir$</working-dir>
+    </data-source>
+    <data-source source="LOCAL" name="redis_prod" uuid="135a9641-dab0-4c52-8456-6be901d98ff6">
+      <driver-ref>redis</driver-ref>
+      <synchronize>true</synchronize>
+      <jdbc-driver>jdbc.RedisDriver</jdbc-driver>
+      <jdbc-url>jdbc:redis://10.193.1.212:6379/0</jdbc-url>
+      <jdbc-additional-properties>
+        <property name="database.redis.default.key.filter" value="*booking*" />
+      </jdbc-additional-properties>
       <working-dir>$ProjectFileDir$</working-dir>
     </data-source>
   </component>
