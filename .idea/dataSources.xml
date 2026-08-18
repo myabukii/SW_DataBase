@@ -1,32 +1,18 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project version="4">
   <component name="DataSourceManagerImpl" format="xml" multifile-model="true">
-    <data-source source="LOCAL" name="feature_1-14" uuid="9d99ff3c-5112-4ccf-a976-169a637c9122">
-      <driver-ref>postgresql</driver-ref>
-      <synchronize>true</synchronize>
-      <jdbc-driver>org.postgresql.Driver</jdbc-driver>
-      <jdbc-url>jdbc:postgresql://192.168.0.63:5432/airline-audit-service</jdbc-url>
-      <working-dir>$ProjectFileDir$</working-dir>
-    </data-source>
-    <data-source source="LOCAL" name="smartway@192.168.0.19" uuid="32a6e615-0165-45a8-a377-70305a8dcf87">
-      <driver-ref>postgresql</driver-ref>
-      <synchronize>true</synchronize>
-      <jdbc-driver>org.postgresql.Driver</jdbc-driver>
-      <jdbc-url>jdbc:postgresql://192.168.0.19:5433/smartway</jdbc-url>
-      <working-dir>$ProjectFileDir$</working-dir>
-    </data-source>
     <data-source source="LOCAL" name="mongo" uuid="d5d06295-af12-4ae6-995d-be75f9ae6dbe">
-      <driver-ref>mongo</driver-ref>
+      <driver-ref>mongo.4</driver-ref>
       <synchronize>true</synchronize>
       <jdbc-driver>com.dbschema.MongoJdbcDriver</jdbc-driver>
       <jdbc-url>mongodb://192.168.200.53:46927</jdbc-url>
       <working-dir>$ProjectFileDir$</working-dir>
     </data-source>
     <data-source source="LOCAL" name="mongo_rc" uuid="adeb6916-063c-4674-b406-ab4a90813bf7">
-      <driver-ref>mongo</driver-ref>
+      <driver-ref>mongo.4</driver-ref>
       <synchronize>true</synchronize>
       <jdbc-driver>com.dbschema.MongoJdbcDriver</jdbc-driver>
-      <jdbc-url>mongodb://192.168.0.53:46927</jdbc-url>
+      <jdbc-url>mongodb://192.168.130.11:46927</jdbc-url>
       <working-dir>$ProjectFileDir$</working-dir>
     </data-source>
     <data-source source="LOCAL" name="click" uuid="c80054a8-4952-4d14-bdba-3bae4427270f">
@@ -43,13 +29,6 @@
       <jdbc-url>mongodb://10.193.1.212:27017/Booking</jdbc-url>
       <working-dir>$ProjectFileDir$</working-dir>
     </data-source>
-    <data-source source="LOCAL" name="@192.168.0.11" uuid="c65294ac-0f13-4e6c-948b-0f4e3b056d61">
-      <driver-ref>mongo</driver-ref>
-      <synchronize>true</synchronize>
-      <jdbc-driver>com.dbschema.MongoJdbcDriver</jdbc-driver>
-      <jdbc-url>mongodb://192.168.0.11:57639/</jdbc-url>
-      <working-dir>$ProjectFileDir$</working-dir>
-    </data-source>
     <data-source source="LOCAL" name="@192.168.200.103" uuid="c95e03c0-67cd-4d83-97af-e1b3cace6b2e">
       <driver-ref>sqlserver.ms</driver-ref>
       <synchronize>true</synchronize>
@@ -63,20 +42,26 @@
       <jdbc-driver>com.clickhouse.jdbc.ClickHouseDriver</jdbc-driver>
       <jdbc-url>jdbc:clickhouse://192.168.0.26:8123</jdbc-url>
       <working-dir>$ProjectFileDir$</working-dir>
+      <driver-properties>
+        <property name="ignore_unknown_config_key" value="true" />
+      </driver-properties>
     </data-source>
     <data-source source="LOCAL" name="feature_yc" uuid="ec7a875a-f430-47cb-8fd2-60797bfa73d8">
       <driver-ref>postgresql</driver-ref>
       <synchronize>true</synchronize>
       <jdbc-driver>org.postgresql.Driver</jdbc-driver>
-      <jdbc-url>jdbc:postgresql://192.168.200.32:5432/cart</jdbc-url>
+      <jdbc-url>jdbc:postgresql://192.168.200.32:5432/cart_storage</jdbc-url>
       <working-dir>$ProjectFileDir$</working-dir>
     </data-source>
     <data-source source="LOCAL" name="replica_mssql" uuid="c9e74141-3404-41dc-ba9a-d8354c283105">
-      <driver-ref>sqlserver.ms</driver-ref>
+      <driver-ref>sqlserver.jtds</driver-ref>
       <synchronize>true</synchronize>
-      <jdbc-driver>com.microsoft.sqlserver.jdbc.SQLServerDriver</jdbc-driver>
-      <jdbc-url>jdbc:sqlserver://192.168.100.71</jdbc-url>
+      <jdbc-driver>net.sourceforge.jtds.jdbc.Driver</jdbc-driver>
+      <jdbc-url>jdbc:jtds:sqlserver://192.168.100.71</jdbc-url>
       <working-dir>$ProjectFileDir$</working-dir>
+      <driver-properties>
+        <property name="encrypt" value="False" />
+      </driver-properties>
     </data-source>
     <data-source source="LOCAL" name="flags" uuid="66564c1a-b087-4165-aee2-80663b8cf5fb">
       <driver-ref>mongo.4</driver-ref>
@@ -112,7 +97,7 @@
       <jdbc-driver>jdbc.RedisDriver</jdbc-driver>
       <jdbc-url>jdbc:redis://192.168.200.26:6379/0</jdbc-url>
       <jdbc-additional-properties>
-        <property name="database.redis.default.key.filter" value="*:booking*" />
+        <property name="database.redis.default.key.filter" />
       </jdbc-additional-properties>
       <working-dir>$ProjectFileDir$</working-dir>
     </data-source>
@@ -131,9 +116,27 @@
       <synchronize>true</synchronize>
       <jdbc-driver>jdbc.RedisDriver</jdbc-driver>
       <jdbc-url>jdbc:redis://10.193.1.212:6379/0</jdbc-url>
-      <jdbc-additional-properties>
-        <property name="database.redis.default.key.filter" value="*booking*" />
-      </jdbc-additional-properties>
+      <working-dir>$ProjectFileDir$</working-dir>
+    </data-source>
+    <data-source source="LOCAL" name="feature_rc" uuid="d4a7f636-24b7-4cc1-972e-3d5de4dadd90">
+      <driver-ref>postgresql</driver-ref>
+      <synchronize>true</synchronize>
+      <jdbc-driver>org.postgresql.Driver</jdbc-driver>
+      <jdbc-url>jdbc:postgresql://192.168.130.5:5432/postgres</jdbc-url>
+      <working-dir>$ProjectFileDir$</working-dir>
+    </data-source>
+    <data-source source="LOCAL" name="booking@10.193.1.212" uuid="b0c90cf2-35eb-4c1b-a797-62bd37bd98d9">
+      <driver-ref>postgresql</driver-ref>
+      <synchronize>true</synchronize>
+      <jdbc-driver>org.postgresql.Driver</jdbc-driver>
+      <jdbc-url>jdbc:postgresql://10.193.1.212:5432/booking</jdbc-url>
+      <working-dir>$ProjectFileDir$</working-dir>
+    </data-source>
+    <data-source source="LOCAL" name="@192.168.130.7" uuid="00e79c44-9250-4cfa-ac22-7f70b3abfb2f">
+      <driver-ref>sqlserver.ms</driver-ref>
+      <synchronize>true</synchronize>
+      <jdbc-driver>com.microsoft.sqlserver.jdbc.SQLServerDriver</jdbc-driver>
+      <jdbc-url>jdbc:sqlserver://192.168.130.7</jdbc-url>
       <working-dir>$ProjectFileDir$</working-dir>
     </data-source>
   </component>
